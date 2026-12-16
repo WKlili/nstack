@@ -28,8 +28,6 @@ IN_PLACE_REMOVE_PATHS = (
     "README.zh-CN.md",
     "llms.txt",
     "plugin.json",
-    "site",
-    ".github/workflows/pages.yml",
     "docs/adapters",
     "docs/workflow-contract.md",
     "docs/workflow-contract.zh-CN.md",

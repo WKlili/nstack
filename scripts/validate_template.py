@@ -11,7 +11,6 @@ import py_compile
 import re
 import sys
 import tempfile
-import xml.etree.ElementTree as ET
 from pathlib import Path
 
 EXPECTED_SKILLS = (
@@ -271,9 +270,6 @@ def validate_repo_hygiene(root: Path, errors: list[str]) -> None:
 
 
 JSON_FENCE_RE = re.compile(r"```json\s*\n(.*?)\n```", re.DOTALL)
-JSON_LD_RE = re.compile(r'<script\s+type="application/ld\+json"\s*>(.*?)</script>', re.DOTALL | re.IGNORECASE)
-ANY_SCRIPT_RE = re.compile(r"<script\b([^>]*)>", re.IGNORECASE)
-EXPECTED_SITE_FILES = (".nojekyll", "index.html", "robots.txt", "sitemap.xml", "zh-CN/index.html")
 LEGACY_TEMPLATE_NAME = "-".join(("ai", "task", "template"))
 
 
@@ -370,17 +366,10 @@ def validate_evals(root: Path, errors: list[str]) -> None:
 
 
 def validate_geo_assets(root: Path, errors: list[str]) -> None:
-    required = (
-        "llms.txt",
-        ".github/workflows/pages.yml",
-        *(f"site/{rel}" for rel in EXPECTED_SITE_FILES),
-    )
-    for rel in required:
-        if not (root / rel).is_file():
-            errors.append(f"Missing required GEO asset: {rel}")
-
     llms_path = root / "llms.txt"
-    if llms_path.is_file():
+    if not llms_path.is_file():
+        errors.append("Missing required GEO asset: llms.txt")
+    else:
         llms_text = llms_path.read_text(encoding="utf-8")
         for needle in ("WKlili/nstack", "README.md", "BOOTSTRAP.md"):
             if needle not in llms_text:
@@ -388,46 +377,9 @@ def validate_geo_assets(root: Path, errors: list[str]) -> None:
         if LEGACY_TEMPLATE_NAME in llms_text.lower():
             errors.append("llms.txt: contains legacy template name")
 
-    site_dir = root / "site"
-    if site_dir.is_dir():
-        found_site = sorted(
-            p.relative_to(site_dir).as_posix()
-            for p in site_dir.rglob("*")
-            if p.is_file()
-        )
-        expected_site = sorted(EXPECTED_SITE_FILES)
-        if found_site != expected_site:
-            errors.append(
-                f"site/ file set mismatch: expected {expected_site}, found {found_site}"
-            )
-        for rel in found_site:
-            text = (site_dir / rel).read_text(encoding="utf-8")
-            if LEGACY_TEMPLATE_NAME in text.lower():
-                errors.append(f"site/{rel}: contains legacy template name")
-
-    sitemap_path = site_dir / "sitemap.xml"
-    if sitemap_path.is_file():
-        try:
-            ET.fromstring(sitemap_path.read_text(encoding="utf-8"))
-        except ET.ParseError as exc:
-            errors.append(f"site/sitemap.xml: invalid XML: {exc}")
-
-    for html_rel in ("site/index.html", "site/zh-CN/index.html"):
-        html_path = root / html_rel
-        if not html_path.is_file():
-            continue
-        html_text = html_path.read_text(encoding="utf-8")
-        for tag in ANY_SCRIPT_RE.finditer(html_text):
-            if "application/ld+json" not in tag.group(1).lower():
-                errors.append(f"{html_rel}: disallowed non-JSON-LD <script> tag")
-        blocks = JSON_LD_RE.findall(html_text)
-        if not blocks:
-            errors.append(f"{html_rel}: missing application/ld+json script block")
-        for idx, block in enumerate(blocks, start=1):
-            try:
-                json.loads(block)
-            except json.JSONDecodeError as exc:
-                errors.append(f"{html_rel}: invalid JSON-LD block #{idx}: {exc}")
+    for forbidden in ("site", ".github/workflows/pages.yml"):
+        if (root / forbidden).exists():
+            errors.append(f"Disallowed standalone site artifact must not exist: {forbidden}")
 
 
 def main() -> int:

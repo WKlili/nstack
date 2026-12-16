@@ -1,4 +1,4 @@
-**English** | [简体中文](README.zh-CN.md) · [For AI Agents → BOOTSTRAP.md](BOOTSTRAP.md) · [Docs](https://wklili.github.io/nstack/) · [llms.txt](llms.txt)
+**English** | [简体中文](README.zh-CN.md) · [For AI Agents → BOOTSTRAP.md](BOOTSTRAP.md) · [Post](https://wklili.github.io/nemo-portfolio/en/posts/nstack-en/) · [llms.txt](llms.txt)
 
 # nstack
 

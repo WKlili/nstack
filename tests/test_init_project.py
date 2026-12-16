@@ -115,8 +115,6 @@ class TestInitProject(unittest.TestCase):
             self.assertEqual(payload["comment_policy"], "minimal-exceptions")
             self.assertEqual(payload["tester_mode"], "write-tests")
             self.assertFalse((target / "llms.txt").exists())
-            self.assertFalse((target / "site").exists())
-            self.assertFalse((target / ".github" / "workflows" / "pages.yml").exists())
             self._assert_common_skeleton(target)
             yaml_text = (target / ".agents" / "project.yaml").read_text(encoding="utf-8")
             self.assertIn('name: "demo-app"', yaml_text)
@@ -345,9 +343,7 @@ class TestInitProject(unittest.TestCase):
             self.assertEqual(payload["overwritten"], dry_payload["overwritten"])
             self.assertEqual(payload["removed"], dry_payload["removed"])
             self.assertIn(".github/workflows/ci.yml", payload["removed"])
-            self.assertIn(".github/workflows/pages.yml", payload["removed"])
             self.assertIn("llms.txt", payload["removed"])
-            self.assertIn("site", payload["removed"])
             self.assertIn("README.zh-CN.md", payload["removed"])
             self.assertIn("docs/workflow-contract.zh-CN.md", payload["removed"])
             self.assertIn("evals", payload["removed"])
@@ -358,8 +354,6 @@ class TestInitProject(unittest.TestCase):
                 "README.zh-CN.md",
                 "llms.txt",
                 "plugin.json",
-                "site",
-                ".github/workflows/pages.yml",
                 "docs/adapters",
                 "docs/workflow-contract.md",
                 "docs/workflow-contract.zh-CN.md",
