@@ -1,8 +1,6 @@
-**English** | [简体中文](README.zh-CN.md) · [For AI Agents → BOOTSTRAP.md](BOOTSTRAP.md) · [Post](https://wklili.github.io/nemo-portfolio/en/posts/nstack-en/) · [llms.txt](llms.txt)
+**English** | [简体中文](README.zh-CN.md) · [For AI Agents → BOOTSTRAP.md](BOOTSTRAP.md) · [Post](https://wklili.github.io/nemo-portfolio/en/posts/nstack/) · [llms.txt](llms.txt)
 
 # nstack
-
-> **Frame first. Test fresh. Ship zero-fluff code.**
 
 `nstack` is a **100% language-agnostic, AI-first engineering stack** designed for coding agents rather than human prose — **8 single-source Markdown skills + minimal `plugin.json` + zero-dependency Python 3 hygiene gates & behavioral evals** (0 MCP, 0 hooks, 0 `.codex/` coupling). Works out of the box across Antigravity, Claude Code, Cursor, and Codex.
 

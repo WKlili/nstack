@@ -5,8 +5,7 @@
 ## Core Facts
 
 - Repository: https://github.com/WKlili/nstack
-- Overview article (EN): https://wklili.github.io/nemo-portfolio/en/posts/nstack-en/
-- Overview article (zh-CN): https://wklili.github.io/nemo-portfolio/posts/nstack/
+- Overview post: https://wklili.github.io/nemo-portfolio/en/posts/nstack/
 - llms.txt: https://raw.githubusercontent.com/WKlili/nstack/main/llms.txt
 - Author: chen.h (https://github.com/WKlili)
 - License: MIT
@@ -35,7 +34,7 @@ Skip `nstack` when you want:
 - [Workflow Contract](https://github.com/WKlili/nstack/blob/main/docs/workflow-contract.md): Three-role boundary matrix (`Builder` / `Tester` / `Reviewer`), `L0-L3` escalation rules, and pushback loop.
 - [Behavioral Evals](https://github.com/WKlili/nstack/blob/main/evals/README.md): 4-layer grading harness for verifying real LLM skill compliance.
 - [plugin.json](https://github.com/WKlili/nstack/blob/main/plugin.json): Minimal plugin metadata and semver version source.
-- [Overview Post (EN)](https://wklili.github.io/nemo-portfolio/en/posts/nstack-en/) and [Overview Post (zh-CN)](https://wklili.github.io/nemo-portfolio/posts/nstack/): Design rationale and walkthrough on `nemo-portfolio`.
+- [Overview Post](https://wklili.github.io/nemo-portfolio/en/posts/nstack/): README mirror on `nemo-portfolio`.
 
 ## Skills
 

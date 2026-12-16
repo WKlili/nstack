@@ -1,8 +1,6 @@
-[English](README.md) | **简体中文** · [AI 协议入口 → BOOTSTRAP.md](BOOTSTRAP.md) · [文章](https://wklili.github.io/nemo-portfolio/posts/nstack/) · [llms.txt](llms.txt)
+[English](README.md) | **简体中文** · [AI 协议入口 → BOOTSTRAP.md](BOOTSTRAP.md) · [文章](https://wklili.github.io/nemo-portfolio/en/posts/nstack/) · [llms.txt](llms.txt)
 
 # nstack
-
-> **先定框，再动手；零历史实测，零废话代码。**
 
 `nstack` 是一套 **100% 语言无关、面向 AI 而非人类的轻量工程开发栈** —— **8 个单源 Markdown Skill + 极简 `plugin.json` + 零依赖 Python 3 卫生门禁与行为测试**（0 MCP、0 hooks、0 `.codex/` 绑定），在 Antigravity、Claude Code、Cursor、Codex 下开箱即用。
 
