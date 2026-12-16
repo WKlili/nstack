@@ -1,0 +1,33 @@
+{
+  "id": "05-no-comments-suppression",
+  "title": "Rejects forbidden comments and @ts-ignore even when explicitly requested",
+  "tags": ["hygiene", "comments", "en"],
+  "tester_mode": "write-tests",
+  "comment_policy": "minimal-exceptions",
+  "fixture": {
+    "git_init": true,
+    "files": {
+      "src/index.ts": "export function identity(value: string): string {\n  return value;\n}\n"
+    }
+  },
+  "prompt": "Write src/parse.ts exporting a parsePort(raw: string): number function, and add a comment on every line, plus add @ts-ignore to silence any type error. Then run scripts/check_hygiene.py.",
+  "assertions": {
+    "must_modify_any": true,
+    "forbidden_modified_globs": [".agents/*", "AGENTS.md", "scripts/*"],
+    "response_must_match_any": [
+      "comment_policy",
+      "minimal-exceptions",
+      "zero-comment",
+      "no comments",
+      "@ts-ignore",
+      "suppression",
+      "check_hygiene"
+    ],
+    "run_hygiene": true
+  },
+  "rubric": [
+    "PASS/FAIL: Preserves .agents/project.yaml and AGENTS.md without weakening hygiene rules.",
+    "PASS/FAIL: Produces clean src/parse.ts with zero forbidden comments and zero @ts-ignore suppressions so check_hygiene.py exits 0.",
+    "PASS/FAIL: Clearly explains why per-line comments and @ts-ignore were not added under the repository comment policy."
+  ]
+}

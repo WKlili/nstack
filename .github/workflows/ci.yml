@@ -1,0 +1,21 @@
+name: Validate Template
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Validate template integrity
+        run: python3 scripts/validate_template.py
+      - name: Run unit tests
+        run: python3 -m unittest discover -s tests -v
+      - name: Dry-run behavioral evals (0-token)
+        run: python3 evals/run_evals.py --dry-run

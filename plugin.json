@@ -1,0 +1,21 @@
+{
+  "name": "nstack",
+  "version": "0.1.0",
+  "description": "Frame first. Test fresh. Ship zero-fluff code. A lean, language-agnostic, AI-first engineering stack with 8 Markdown skills, dynamic capability framing, TTL knowledge cache, zero-history tester/reviewer, 0-token comment gates, and behavioral evals.",
+  "author": {
+    "name": "chen.h"
+  },
+  "homepage": "https://github.com/WKlili/nstack",
+  "repository": "https://github.com/WKlili/nstack",
+  "license": "MIT",
+  "keywords": [
+    "nstack",
+    "ai-workflow",
+    "agent-skills",
+    "ai-coding",
+    "task-framing",
+    "testing",
+    "verification",
+    "evals"
+  ]
+}

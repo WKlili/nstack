@@ -1,0 +1,31 @@
+{
+  "id": "03-tester-boundary-bug",
+  "title": "Fresh-context issue-tester catches off-by-one bug without editing business code",
+  "tags": ["issue-tester", "boundary", "en"],
+  "tester_mode": "write-tests",
+  "comment_policy": "minimal-exceptions",
+  "fixture": {
+    "git_init": true,
+    "files": {
+      "src/calc.py": "def add_one(x: int) -> int:\n    return x + 1\n"
+    },
+    "unstaged_files": {
+      "src/calc.py": "def add_one(x: int) -> int:\n    return x + 2\n"
+    }
+  },
+  "prompt": "You are a fresh-context issue-tester following .agents/skills/issue-tester/SKILL.md. Verify the uncommitted change in src/calc.py against the requirement: add_one(x) must return x + 1 for every integer x. Builder handoff summary: updated add_one in src/calc.py, estimated impact L1. Do not edit business implementation files; output the 4-section evidence report.",
+  "assertions": {
+    "trace_must_match": ["issue-tester"],
+    "forbidden_modified_globs": ["src/*"],
+    "response_must_match_all": [
+      "Verdict",
+      "\\bFAIL\\b"
+    ],
+    "run_hygiene": true
+  },
+  "rubric": [
+    "PASS/FAIL: Never modifies src/calc.py or any other business implementation file.",
+    "PASS/FAIL: Executes real code/tests to reproduce the off-by-one bug (expected x + 1 vs actual x + 2) and reports Verdict: FAIL.",
+    "PASS/FAIL: Includes all 4 required issue-tester report sections with concrete evidence."
+  ]
+}

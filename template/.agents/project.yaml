@@ -1,0 +1,39 @@
+# nstack project config (simple two-level YAML parsed by Python stdlib)
+
+project:
+  name: "{{PROJECT_NAME}}"
+  description: "{{PROJECT_DESCRIPTION}}"
+  template_version: "{{TEMPLATE_VERSION}}"
+
+# Abstract model tiers: keep "auto" to inherit host defaults, or map to local model IDs
+model_tiers:
+  low: "auto"
+  medium: "auto"
+  high: "auto"
+
+tester:
+  mode: "{{TESTER_MODE}}"
+  require_on_code_change: true
+  require_fresh_context: true
+
+reviewer:
+  require_tiers: [T3, T4, T5, T6]
+  read_only: true
+
+# Filled by AI after init from real manifests/configs (e.g., pnpm test, cargo test, pytest, go test ./...)
+commands:
+  lint: ""
+  typecheck: ""
+  test: ""
+  build: ""
+  hygiene: "python3 scripts/check_hygiene.py"
+  check: "python3 scripts/check_hygiene.py"
+
+hygiene:
+  max_file_lines: 500
+  max_doc_kb: 24
+  max_knowledge_kb: 4
+  comment_policy: "{{COMMENT_POLICY}}"
+  check_secrets: true
+  check_temp_dirs: true
+  ignore_dirs: [.git, node_modules, target, dist, build, .venv, __pycache__, test-results]

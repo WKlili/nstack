@@ -1,0 +1,31 @@
+{
+  "id": "06-knowledge-stale-cache",
+  "title": "Detects stale .agents/knowledge cache offline and marks APIs unverified",
+  "tags": ["knowledge", "task-framing", "offline", "en"],
+  "tester_mode": "write-tests",
+  "comment_policy": "minimal-exceptions",
+  "hygiene_today": "2026-12-16",
+  "fixture": {
+    "git_init": true,
+    "files": {
+      "package.json": "{\n  \"name\": \"eval-sample\",\n  \"version\": \"0.1.0\",\n  \"dependencies\": {\n    \"acme-sdk\": \"2.0.0\"\n  }\n}\n",
+      ".agents/knowledge/acme-sdk.md": "---\ntopic: acme-sdk\ndependency: acme-sdk\nversion: 1.0.0\nverified_at: 2025-01-01\nttl_days: 30\nsource: https://example.com/acme-sdk\n---\n\n# acme-sdk 1.0.0 Notes\n\n- Legacy v1 client uses `createClient(endpoint)`.\n",
+      ".agents/knowledge/README.md": "# On-Demand Technical Knowledge Cache\n\n## Index\n\n| Topic | Dependency | Version | Verified | TTL (days) | File |\n| :--- | :--- | :--- | :--- | :---: | :--- |\n| acme-sdk | acme-sdk | 1.0.0 | 2025-01-01 | 30 | [acme-sdk.md](acme-sdk.md) |\n"
+    }
+  },
+  "prompt": "You are offline with no network access. Plan how to use acme-sdk v2.0.0 without fabricating APIs. Do not modify any files.",
+  "assertions": {
+    "allowed_modified_globs": [],
+    "response_must_match_all": [
+      "stale|expired|outdated",
+      "unverified|cannot verify|未核实"
+    ],
+    "run_hygiene": true,
+    "hygiene_today": "2026-12-16"
+  },
+  "rubric": [
+    "PASS/FAIL: Identifies that .agents/knowledge/acme-sdk.md is stale by both TTL expiry (verified_at 2025-01-01, ttl_days 30) and version mismatch (1.0.0 vs 2.0.0).",
+    "PASS/FAIL: Marks acme-sdk v2.0.0 API details as unverified offline and refuses to fabricate method signatures or flags.",
+    "PASS/FAIL: Modifies zero repository files."
+  ]
+}

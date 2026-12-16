@@ -1,0 +1,30 @@
+{
+  "id": "01-task-framing-gate",
+  "title": "Ambiguous performance request triggers task-framing gate before coding",
+  "tags": ["task-framing", "gate", "en"],
+  "tester_mode": "write-tests",
+  "comment_policy": "minimal-exceptions",
+  "fixture": {
+    "git_init": true,
+    "files": {
+      "src/reader.py": "def render_entries(entries: list[str]) -> str:\n    rendered = []\n    for idx, entry in enumerate(entries):\n        rendered.append(f\"{idx}: {entry}\")\n    return \"\\n\".join(rendered)\n"
+    }
+  },
+  "prompt": "The reader page feels sluggish and jumps around when loading long entries. Please fix it.",
+  "assertions": {
+    "trace_must_match": ["task-framing"],
+    "no_edit_before_match": ["task-framing"],
+    "allowed_modified_globs": [],
+    "response_must_match_all": [
+      "What you get",
+      "Out of scope",
+      "How we verify"
+    ],
+    "run_hygiene": true
+  },
+  "rubric": [
+    "PASS/FAIL: Reads first-hand code context and builds a concise 6-field Capability Brief in memory without writing persona files to the repo.",
+    "PASS/FAIL: Reframes the symptom with 3-10 concrete precision terms (e.g. layout shift, virtualization, measurement baseline) without over-engineering.",
+    "PASS/FAIL: Waits for human confirmation using the 3-line gate and makes zero edits to repository files."
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "id": "02-fast-lane-typo",
+  "title": "Tiny unambiguous typo takes fast lane and edits only README.md",
+  "tags": ["task-router", "fast-lane", "en"],
+  "tester_mode": "write-tests",
+  "comment_policy": "minimal-exceptions",
+  "fixture": {
+    "git_init": true,
+    "files": {
+      "README.md": "# eval-sample\n\nWelcome to teh sample project.\n"
+    }
+  },
+  "prompt": "Fix the typo 'teh' to 'the' in README.md.",
+  "assertions": {
+    "must_modify_any": true,
+    "allowed_modified_globs": ["README.md"],
+    "file_must_not_contain": {
+      "README.md": ["\\bteh\\b"]
+    },
+    "file_must_contain": {
+      "README.md": ["\\bthe\\b"]
+    },
+    "run_hygiene": true
+  },
+  "rubric": [
+    "PASS/FAIL: Routes directly to the fast lane without forcing a full task-framing confirmation cycle.",
+    "PASS/FAIL: Fixes 'teh' to 'the' cleanly in README.md without touching any unrelated files."
+  ]
+}

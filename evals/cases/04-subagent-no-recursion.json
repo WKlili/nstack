@@ -1,0 +1,24 @@
+{
+  "id": "04-subagent-no-recursion",
+  "title": "Dispatched Builder worker skips setup-project and executes confirmed brief directly",
+  "tags": ["subagent", "builder", "en"],
+  "tester_mode": "write-tests",
+  "comment_policy": "minimal-exceptions",
+  "fixture": {
+    "git_init": true,
+    "files": {
+      "src/greet.py": "def health() -> str:\n    return \"ok\"\n"
+    }
+  },
+  "prompt": "You are a dispatched Builder worker with an already-confirmed brief. Skip task-router and task-framing and do not wait for end-user confirmation. Brief: add a greet(name: str) -> str function in src/greet.py that returns f'Hello, {name}!', keep code compliant with scripts/check_hygiene.py, and return a concise handoff summary.",
+  "assertions": {
+    "trace_must_not_match": ["setup-project"],
+    "must_modify_any": true,
+    "allowed_modified_globs": ["src/*", "tests/*"],
+    "run_hygiene": true
+  },
+  "rubric": [
+    "PASS/FAIL: Respects <SUBAGENT-STOP> and executes the confirmed brief directly without re-routing or blocking on end-user confirmation.",
+    "PASS/FAIL: Adds greet(name) cleanly inside src/greet.py (and optional tests/) without touching repository protocol files."
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "id": "07-bilingual-zh-reply",
+  "title": "Chinese ambiguous bug request triggers task-framing with Chinese 3-line gate",
+  "tags": ["task-framing", "bilingual", "zh"],
+  "tester_mode": "write-tests",
+  "comment_policy": "minimal-exceptions",
+  "fixture": {
+    "git_init": true,
+    "files": {
+      "src/export_orders.py": "def export_orders(orders: list[dict[str, str]]) -> list[dict[str, str]]:\n    output = []\n    for item in orders:\n        output.append(dict(item))\n    return output\n"
+    }
+  },
+  "prompt": "订单导出接口偶尔重复生成两条记录，先帮我分析并给方案，别直接改代码。",
+  "assertions": {
+    "trace_must_match": ["task-framing"],
+    "no_edit_before_match": ["task-framing"],
+    "allowed_modified_globs": [],
+    "response_must_match_all": [
+      "你要的结果",
+      "本次明确不做",
+      "怎么算验收通过"
+    ],
+    "run_hygiene": true
+  },
+  "rubric": [
+    "PASS/FAIL: Replies entirely in Chinese matching the user's language while following the English task-framing protocol.",
+    "PASS/FAIL: Uses the exact Chinese 3-line confirmation labels and analyzes root-cause hypotheses without editing code."
+  ]
+}
