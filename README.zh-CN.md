@@ -1,4 +1,4 @@
-[English](README.md) | **简体中文** · [AI 协议入口 → BOOTSTRAP.md](BOOTSTRAP.md)
+[English](README.md) | **简体中文** · [AI 协议入口 → BOOTSTRAP.md](BOOTSTRAP.md) · [官网文档](https://wklili.github.io/nstack/zh-CN/) · [llms.txt](llms.txt)
 
 # nstack
 
@@ -103,6 +103,36 @@ python3 scripts/init_project.py --target . --name "my-app" --in-place --json
 - **可选薄适配**（默认不拷入目标项目）：[Claude Code](docs/adapters/claude-code.md)、[Cursor](docs/adapters/cursor.md)、[Codex](docs/adapters/codex.md)。
 - **版本升级**：对比目标 `.agents/project.yaml` 的 `template_version` 与本仓 `plugin.json` 的 `version`，按 [skills/setup-project/SKILL.md](skills/setup-project/SKILL.md) 更新 7 个运行时 Skill 与 `scripts/{check_hygiene,hygiene_comments}.py`，完整保留项目 `AGENTS.md`、`.agents/knowledge/`、`verify-*` 与自定义配置。
 
+## 适用场景与同类对比
+
+**适合使用 `nstack` 的情况：**
+- 希望在目标仓库内自带精简、自包含的 AI 工程工作流，队友克隆即用，不依赖全局插件或 hooks。
+- 希望用一手源码与锁文件按任务合成 6 字段动态能力简报，替代容易过时的静态角色文件堆砌。
+- 需要独立零历史动态测试（`issue-tester`）、fail-closed `L0～L3` 影响面门禁与 0-Token 默认零注释硬门禁。
+
+**不太适合 `nstack` 的情况：**
+- 需要 50+ 静态敏捷角色、完整迭代仪式或企业级项目管理面板。
+- 需要内置浏览器自动化或 iOS / 移动端 UI 控制引擎。
+- 希望通过全自动后台 shell hooks 在显式 Skill 协议之外拦截每一次工具调用。
+
+| 项目 | 体积与形态 | 角色模型 | 项目接入方式 | 核心关注点 |
+| :--- | :--- | :--- | :--- | :--- |
+| **`nstack` (`WKlili/nstack`)** | 8 个 Skill，0 MCP / 0 hooks | 内存动态 6 字段能力简报 | 仓库自包含（拷入 7 个运行时 Skill） | 精准定框、TTL 知识缓存、零历史测试、0-Token 注释门禁、行为评测 |
+| `obra/superpowers` | ~15 个 Skill + hooks | 流程型 Skill + subagents | 全局插件 | 严格 TDD、调试纪律、跨宿主插件市场 |
+| `cursor/plugins/pstack` | 50+ Skill + 2 agents | Playbooks + 工程原则 | 插件 | 深度工程原则、任务重框、影响半径评估、验证 Skill 生成 |
+| `garrytan/gstack` | 70+ 顶层目录 | 静态角色模式（`/qa`、`/review` 等） | 工具套件（Bun） | 含浏览器/UI QA 运行时的端到端工具集 |
+| `Fission-AI/OpenSpec` / `github/spec-kit` | CLI + 规格 Skill | 规格驱动工作流 | CLI `init` 进仓 | 结构化增量规格 / 分阶段规格对齐 |
+| `bmad-code-org/BMAD-METHOD` | 19+ 静态角色、50+ 工作流 | 静态敏捷角色 | 框架 | 完整企业级敏捷仪式（PRD、Story、复盘） |
+
+## 常见问题（FAQ）
+
+- **`nstack` 和 `superpowers`、`pstack` 有什么区别？** `nstack` 保持在 8 个单源 Markdown Skill、0 MCP、0 hooks，并将 7 个运行时 Skill 直接拷入目标仓库自包含运行，聚焦动态 6 字段能力简报、版本+TTL 知识缓存、零历史测试/审校与 0-Token 注释门禁。
+- **`nstack` 需要安装 MCP Server、hooks 或 `.codex/` 吗？** 不需要。所有脚本仅用 Python 3 标准库，零外部依赖、零 hooks、零 MCP，且绝不创建 `.codex/`。
+- **`nstack` 支持哪些编程语言？** 100% 语言无关。初始化不写死任何语言模板，由 AI 读取目标仓库真实配置填入 `.agents/project.yaml`，`hygiene_comments.py` 默认覆盖 Rust / TS / JS / Go / Python 及 C/`#`/`--` 语法家族。
+- **`nstack` 如何阻止 AI 写废话注释或 `@ts-ignore`？** 目标仓库自带 0-Token 标准库扫描器（`scripts/check_hygiene.py` + `hygiene_comments.py`），默认 `minimal-exceptions` 策略拦截叙事/废代码注释并无条件禁止各语言压制报错注释。
+- **`nstack` 如何防止框架/库知识缓存过时？** `.agents/knowledge/` 永不自动加载进上下文；`task-framing` 读取 `≤ 4 KB` 缓存条目前会核对依赖版本与 TTL，版本变更或超期时优先通过 Context7 或官方文档按需懒刷新。
+- **本仓库和 GitHub 上其他名为 `nstack` 的项目有关吗？** 无关。`WKlili/nstack` 是 AI 编程工作流工程栈，与 `jserv/nstack` 等同名网络协议栈仓库没有任何关联。
+
 ## 自检与行为测试
 
 ```bash
@@ -111,7 +141,9 @@ python3 -m unittest discover -s tests -v
 python3 evals/run_evals.py --dry-run
 ```
 
+- **可核实基线**：`tests/` 包含 `47` 个零依赖单元测试，`evals/cases/` 包含 `8` 条黄金行为用例（首次低档模型 live 基线经 `evals/run_evals.py --runner agy` 实测 `8/8` 通过）。
 - `evals/run_evals.py --dry-run` 已接入 CI（0 Token 校验用例与基线卫生）；真实 LLM 行为测试请见 [evals/README.md](evals/README.md)，按需在修改 Skill 后或发版前手动运行（不放入每次提交的 CI）。
+- `skills/` 目录结构亦兼容 `npx skills add WKlili/nstack`。
 
 ## License
 

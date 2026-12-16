@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>nstack — 先定框，再动手；零历史实测，零废话代码。</title>
+  <meta name="description" content="nstack (WKlili/nstack) 是一套 100% 语言无关、面向 AI 的轻量工程开发栈：8 个单源 Markdown Skill、动态 6 字段能力简报、TTL 知识缓存、零历史测试与审校、0-Token 注释门禁与 4 层行为评测。">
+  <link rel="canonical" href="https://wklili.github.io/nstack/zh-CN/">
+  <link rel="alternate" hreflang="en" href="https://wklili.github.io/nstack/">
+  <link rel="alternate" hreflang="zh-CN" href="https://wklili.github.io/nstack/zh-CN/">
+  <link rel="alternate" hreflang="x-default" href="https://wklili.github.io/nstack/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="nstack">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:url" content="https://wklili.github.io/nstack/zh-CN/">
+  <meta property="og:title" content="nstack — 先定框，再动手；零历史实测，零废话代码。">
+  <meta property="og:description" content="100% 语言无关、面向 AI 的轻量工程开发栈：8 个 Markdown Skill、0 MCP、0 hooks、零历史实测与 0-Token 卫生门禁。">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="nstack — 先定框，再动手；零历史实测，零废话代码。">
+  <meta name="twitter:description" content="8 个单源 Markdown Skill、动态 6 字段定框、TTL 知识缓存、零历史测试与审校、0-Token 注释门禁与行为评测。">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "nstack",
+        "alternateName": "WKlili/nstack",
+        "description": "先定框，再动手；零历史实测，零废话代码。100% 语言无关、面向 AI 的轻量工程开发栈，包含 8 个单源 Markdown Skill、动态能力简报、TTL 知识缓存、零历史测试/审校、0-Token 注释门禁与 4 层行为评测。",
+        "url": "https://wklili.github.io/nstack/zh-CN/",
+        "codeRepository": "https://github.com/WKlili/nstack",
+        "sameAs": [
+          "https://github.com/WKlili/nstack"
+        ],
+        "version": "0.1.0",
+        "license": "https://opensource.org/licenses/MIT",
+        "programmingLanguage": [
+          "Markdown",
+          "Python"
+        ],
+        "author": {
+          "@type": "Person",
+          "name": "chen.h",
+          "url": "https://github.com/WKlili"
+        },
+        "keywords": [
+          "nstack",
+          "ai-workflow",
+          "agent-skills",
+          "ai-coding",
+          "task-framing",
+          "testing",
+          "verification",
+          "evals"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "nstack 和 superpowers、pstack 有什么区别？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "nstack 保持在 8 个单源 Markdown Skill、0 MCP、0 hooks，并将 7 个运行时 Skill 直接拷入目标仓库自包含运行，聚焦动态 6 字段能力简报、版本+TTL 知识缓存、零历史测试/审校与 0-Token 注释门禁。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "nstack 需要安装 MCP Server、hooks 或 .codex/ 吗？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "不需要。所有脚本仅用 Python 3 标准库，零外部依赖、零 hooks、零 MCP，且绝不创建 .codex/。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "nstack 支持哪些编程语言？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "100% 语言无关。初始化不写死任何语言模板，由 AI 读取目标仓库真实配置填入 .agents/project.yaml，hygiene_comments.py 默认覆盖 Rust / TS / JS / Go / Python 及 C/#/- - 语法家族。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "nstack 如何阻止 AI 写废话注释或 @ts-ignore？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "目标仓库自带 0-Token 标准库扫描器（scripts/check_hygiene.py 与 hygiene_comments.py），默认 minimal-exceptions 策略拦截叙事或废代码注释并无条件禁止各语言压制报错注释。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "nstack 如何防止框架/库知识缓存过时？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": ".agents/knowledge/ 永不自动加载进上下文；task-framing 读取 <= 4 KB 缓存条目前会核对依赖版本与 TTL，版本变更或超期时优先通过 Context7 或官方文档按需懒刷新。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "本仓库和 GitHub 上其他名为 nstack 的项目有关吗？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "无关。WKlili/nstack 是 AI 编程工作流工程栈，与 jserv/nstack 等同名网络协议栈仓库没有任何关联。"
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f7f8fa;
+      --border: #e2e6ec;
+      --text: #111827;
+      --muted: #4b5563;
+      --accent: #0f4c81;
+      --accent-hover: #0a365c;
+      --code-bg: #f1f4f8;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", Roboto, sans-serif;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0d1117;
+        --surface: #161b22;
+        --border: #2a313c;
+        --text: #e6edf3;
+        --muted: #9aa4b2;
+        --accent: #58a6ff;
+        --accent-hover: #79c0ff;
+        --code-bg: #1c2128;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.7;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { color: var(--accent-hover); text-decoration: underline; }
+    .wrap { max-width: 880px; margin: 0 auto; padding: 0 20px; }
+    header {
+      border-bottom: 1px solid var(--border);
+      padding: 16px 0;
+      background: var(--bg);
+    }
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 14px;
+    }
+    .brand {
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: -0.01em;
+      color: var(--text);
+      font-family: var(--mono);
+    }
+    .nav-links { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; color: var(--muted); }
+    .nav-links strong { color: var(--text); }
+    main { padding: 40px 0 56px; }
+    section { margin-top: 44px; }
+    section:first-child { margin-top: 0; }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 36px;
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      font-family: var(--mono);
+    }
+    h2 {
+      margin: 0 0 14px;
+      font-size: 22px;
+      line-height: 1.3;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    h3 { margin: 0 0 6px; font-size: 16px; line-height: 1.4; }
+    p { margin: 0 0 12px; }
+    .tagline {
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--text);
+      margin: 0 0 12px;
+    }
+    .lead { color: var(--muted); max-width: 760px; }
+    .disambig {
+      font-size: 13.5px;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 8px 12px;
+      margin: 14px 0 20px;
+    }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 22px; }
+    .btn {
+      display: inline-block;
+      padding: 9px 16px;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+    }
+    .btn:hover { text-decoration: none; border-color: var(--accent); color: var(--accent); }
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+    .btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); color: #ffffff; }
+    @media (prefers-color-scheme: dark) {
+      .btn-primary { color: #0d1117; }
+      .btn-primary:hover { color: #0d1117; }
+    }
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 10px;
+      margin: 18px 0 10px;
+    }
+    .metric {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+    }
+    .metric-val { font-family: var(--mono); font-size: 15px; font-weight: 700; color: var(--text); }
+    .metric-label { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 12px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+    }
+    .card p { margin: 0; font-size: 14.5px; color: var(--muted); }
+    .prompt-list { display: grid; gap: 10px; }
+    .prompt-item {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+      background: var(--surface);
+    }
+    .prompt-label { font-size: 13px; font-weight: 600; color: var(--muted); margin-bottom: 6px; }
+    pre {
+      margin: 0;
+      padding: 12px 14px;
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow-x: auto;
+      font-family: var(--mono);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    code {
+      font-family: var(--mono);
+      font-size: 0.9em;
+      background: var(--code-bg);
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+    pre code { background: transparent; padding: 0; font-size: inherit; }
+    .table-wrap { overflow-x: auto; margin-top: 12px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      border: 1px solid var(--border);
+    }
+    th, td {
+      text-align: left;
+      padding: 9px 11px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th { background: var(--surface); font-weight: 600; white-space: nowrap; }
+    tr:last-child td { border-bottom: none; }
+    .split {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+    .box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 16px;
+    }
+    .box ul { margin: 6px 0 0; padding-left: 18px; font-size: 14.5px; color: var(--muted); }
+    .box li { margin-bottom: 6px; }
+    .faq-list { display: grid; gap: 12px; }
+    .faq-item {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 16px;
+      background: var(--surface);
+    }
+    .faq-item p { margin: 4px 0 0; font-size: 14.5px; color: var(--muted); }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 0 36px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 14px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="./">nstack</a>
+      <nav class="nav-links" aria-label="主导航">
+        <span><a href="../">English</a> | <strong>简体中文</strong></span>
+        <a href="https://github.com/WKlili/nstack">GitHub</a>
+        <a href="../llms.txt">llms.txt</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section>
+      <h1>nstack</h1>
+      <p class="tagline">先定框，再动手；零历史实测，零废话代码。</p>
+      <p class="lead">
+        <code>nstack</code>（<code>WKlili/nstack</code>）是一套 100% 语言无关、面向 AI 而非人类的轻量工程开发栈 —— 8 个单源 Markdown Skill、极简 <code>plugin.json</code>、以及零依赖 Python 3 卫生门禁与行为评测。在 Antigravity、Claude Code、Cursor、Codex 下开箱即用。
+      </p>
+      <p class="disambig">
+        <strong>实体消歧：</strong> <code>WKlili/nstack</code> 是 AI 编程工作流工程栈（v0.1.0，MIT，作者 <code>chen.h</code>），与 GitHub 上同名的网络协议栈仓库（如 <code>jserv/nstack</code>）没有任何关联。
+      </p>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://github.com/WKlili/nstack">查看 GitHub</a>
+        <a class="btn" href="../llms.txt">阅读 llms.txt</a>
+      </div>
+      <div class="metrics">
+        <div class="metric">
+          <div class="metric-val">8 个 Skill</div>
+          <div class="metric-label">7 个运行时 Skill 拷入目标仓</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">0 MCP · 0 Hooks</div>
+          <div class="metric-label">0 .codex/ 绑定</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">100% 语言无关</div>
+          <div class="metric-label">任意技术栈即插即用</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">0 外部依赖</div>
+          <div class="metric-label">47 个单测 · 8/8 实盘评测</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="quick-start">
+      <h2>3 句复制发给 AI，立刻用起来</h2>
+      <div class="prompt-list">
+        <div class="prompt-item">
+          <div class="prompt-label">1. 本机已登记 setup-project（日常推荐）</div>
+          <pre><code>用 `setup-project` 给当前项目接入 `nstack`，然后帮我实现 &lt;你的首个需求&gt;。</code></pre>
+        </div>
+        <div class="prompt-item">
+          <div class="prompt-label">2. 任意新电脑，直接丢 GitHub URL</div>
+          <pre><code>先读 `https://github.com/WKlili/nstack` 的 `BOOTSTRAP.md`，按 `setup-project` 初始化当前项目。</code></pre>
+        </div>
+        <div class="prompt-item">
+          <div class="prompt-label">3. GitHub 点击 Use this template 建仓后</div>
+          <pre><code>按根目录 `BOOTSTRAP.md` 执行原地初始化（`--in-place`），再告诉我下一步。</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section id="why">
+      <h2>为什么做 nstack？</h2>
+      <div class="cards">
+        <div class="card">
+          <h3>动态能力简报</h3>
+          <p>告别易过时的静态角色文件；<code>task-framing</code> 按任务读取一手源码、工具链配置与锁文件，在内存中现拼 6 字段能力简报。</p>
+        </div>
+        <div class="card">
+          <h3>精准定框 + 3 行确认</h3>
+          <p>提炼 3～10 个真正改变实现的专业术语挖深问题（不做大），动第一行代码前用 3 行大白话找你确认。</p>
+        </div>
+        <div class="card">
+          <h3>版本 + TTL 知识缓存</h3>
+          <p><code>.agents/knowledge/</code> 永不自动加载；仅在依赖换版本或 TTL 超期时通过 Context7 或官方文档按需懒刷新（单文件 <code>&lt;= 4 KB</code>）。</p>
+        </div>
+        <div class="card">
+          <h3>独立零历史证伪</h3>
+          <p>fail-closed <code>L0～L3</code> 影响面门禁 + 零历史 <code>issue-tester</code>（仅 4 项最小输入）+ 只读 <code>issue-reviewer</code>，Builder 绝不能自免测试。</p>
+        </div>
+        <div class="card">
+          <h3>项目自包含 + 0-Token 门禁</h3>
+          <p>目标仓库自带 7 个运行时 Skill、Python 标准库默认零注释与禁止压制报错门禁，以及厂商中立的 <code>T0～T6</code> 模型档位。</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="pipeline">
+      <h2>7 步主流水线与三角色契约</h2>
+      <pre><code>需求输入
+  └─► 1. task-router（T0~T6 分级 + L0~L3 影响范围 + 快车道/完整链路分流）
+        ├─[快车道: T0 或极小明确改动]──────────────────────────────┐
+        └─[完整链路: T1 / T3~T6 / 模糊或跨领域 T2]                   │
+              └─► 2. task-framing（一手代码 + TTL 知识缓存           │
+                    + 6 字段能力简报 + 精准术语重述 + 3 行确认）      │
+                    └─► 3. spec（有歧义行为/跨模块契约时）            │
+                          └─► 4. Builder 实现与最小自测 ◄───────────┘
+                                └─► 5. 零历史 issue-tester（L0~L3 复核 + 动态实测）
+                                      └─► 6. 零历史只读 issue-reviewer（T3~T6 / L3）
+                                            └─► 7. release（精确暂存 + 门禁 + 复利检查）</code></pre>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>角色</th>
+              <th>上下文</th>
+              <th>代码 / 测试修改权</th>
+              <th>触发条件与核心职责</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Builder</strong></td>
+              <td>任务上下文</td>
+              <td>业务代码 + 测试</td>
+              <td><code>T2～T6</code>（<code>T0</code> 按需）：最小干净实现与冒烟自测</td>
+            </tr>
+            <tr>
+              <td><strong>Tester（<code>issue-tester</code>）</strong></td>
+              <td>零历史（仅 4 项最小输入）</td>
+              <td>仅测试（<code>write-tests</code>）或只读（<code>read-only</code>）</td>
+              <td>所有非 <code>L0</code> 改动必跑：独立复核 <code>L0～L3</code> + 动态证伪实测</td>
+            </tr>
+            <tr>
+              <td><strong>Reviewer（<code>issue-reviewer</code>）</strong></td>
+              <td>零历史（diff-first）</td>
+              <td>严格只读</td>
+              <td><code>T3～T6</code> / <code>L3</code> 必跑：缺陷、安全、反过度设计与注释门禁审计</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>级别</th>
+              <th>判定标准</th>
+              <th>必跑验证（Fail-Closed）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>L0</strong></td>
+              <td>纯文档、排版、非代码元数据</td>
+              <td>仅静态检查（<code>check_hygiene.py</code> / 断链）；Builder 不得单方面宣称 <code>L0</code></td>
+            </tr>
+            <tr>
+              <td><strong>L1</strong></td>
+              <td>单模块内部改动，无外部契约变更</td>
+              <td>局部单测 + 受影响 lint/typecheck + 改动路径测试</td>
+            </tr>
+            <tr>
+              <td><strong>L2</strong></td>
+              <td>公共函数、样式、配置、接口或共享状态</td>
+              <td>直接/间接调用方 + 集成测试 + 相关 E2E</td>
+            </tr>
+            <tr>
+              <td><strong>L3</strong></td>
+              <td>多子系统、Schema/鉴权/依赖、影响面不明或发版前</td>
+              <td>全量 <code>commands.check</code> + 关键 E2E + 必跑 <code>issue-reviewer</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="compare">
+      <h2>适用场景与同类对比</h2>
+      <div class="split">
+        <div class="box">
+          <h3>适合使用 nstack</h3>
+          <ul>
+            <li>希望在目标仓库内自带精简、自包含的 AI 工程工作流，队友克隆即用，零插件、零 hooks。</li>
+            <li>希望用一手源码与锁文件动态合成 6 字段能力简报，替代容易过时的静态角色堆砌。</li>
+            <li>需要独立零历史实测、fail-closed <code>L0～L3</code> 影响面门禁与 0-Token 默认零注释硬门禁。</li>
+          </ul>
+        </div>
+        <div class="box">
+          <h3>不太适合 nstack</h3>
+          <ul>
+            <li>需要 50+ 静态敏捷角色、完整迭代仪式或企业级项目管理面板。</li>
+            <li>需要内置浏览器自动化或 iOS / 移动端 UI 控制引擎。</li>
+            <li>希望通过全自动后台 shell hooks 在显式 Skill 协议之外拦截每一次工具调用。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>项目</th>
+              <th>体积与形态</th>
+              <th>角色模型</th>
+              <th>项目接入方式</th>
+              <th>核心关注点</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong><code>nstack</code>（<code>WKlili/nstack</code>）</strong></td>
+              <td>8 个 Skill，0 MCP / 0 hooks</td>
+              <td>内存动态 6 字段能力简报</td>
+              <td>仓库自包含（拷入 7 个运行时 Skill）</td>
+              <td>精准定框、TTL 知识缓存、零历史测试、0-Token 注释门禁、行为评测</td>
+            </tr>
+            <tr>
+              <td><code>obra/superpowers</code></td>
+              <td>~15 个 Skill + hooks</td>
+              <td>流程型 Skill + subagents</td>
+              <td>全局插件</td>
+              <td>严格 TDD、调试纪律、跨宿主插件市场</td>
+            </tr>
+            <tr>
+              <td><code>cursor/plugins/pstack</code></td>
+              <td>50+ Skill + 2 agents</td>
+              <td>Playbooks + 工程原则</td>
+              <td>插件</td>
+              <td>深度工程原则、任务重框、影响半径评估、验证 Skill 生成</td>
+            </tr>
+            <tr>
+              <td><code>garrytan/gstack</code></td>
+              <td>70+ 顶层目录</td>
+              <td>静态角色模式（<code>/qa</code>、<code>/review</code> 等）</td>
+              <td>工具套件（Bun）</td>
+              <td>含浏览器/UI QA 运行时的端到端工具集</td>
+            </tr>
+            <tr>
+              <td><code>Fission-AI/OpenSpec</code> / <code>github/spec-kit</code></td>
+              <td>CLI + 规格 Skill</td>
+              <td>规格驱动工作流</td>
+              <td>CLI <code>init</code> 进仓</td>
+              <td>结构化增量规格 / 分阶段规格对齐</td>
+            </tr>
+            <tr>
+              <td><code>bmad-code-org/BMAD-METHOD</code></td>
+              <td>19+ 静态角色、50+ 工作流</td>
+              <td>静态敏捷角色</td>
+              <td>框架</td>
+              <td>完整企业级敏捷仪式（PRD、Story、复盘）</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="faq">
+      <h2>常见问题（FAQ）</h2>
+      <div class="faq-list">
+        <article class="faq-item">
+          <h3>nstack 和 superpowers、pstack 有什么区别？</h3>
+          <p><code>nstack</code> 保持在 8 个单源 Markdown Skill、0 MCP、0 hooks，并将 7 个运行时 Skill 直接拷入目标仓库自包含运行，聚焦动态 6 字段能力简报、版本+TTL 知识缓存、零历史测试/审校与 0-Token 注释门禁。</p>
+        </article>
+        <article class="faq-item">
+          <h3>nstack 需要安装 MCP Server、hooks 或 .codex/ 吗？</h3>
+          <p>不需要。所有脚本仅用 Python 3 标准库，零外部依赖、零 hooks、零 MCP，且绝不创建 <code>.codex/</code>。</p>
+        </article>
+        <article class="faq-item">
+          <h3>nstack 支持哪些编程语言？</h3>
+          <p>100% 语言无关。初始化不写死任何语言模板，由 AI 读取目标仓库真实配置填入 <code>.agents/project.yaml</code>，<code>hygiene_comments.py</code> 默认覆盖 Rust / TS / JS / Go / Python 及 C/<code>#</code>/<code>--</code> 语法家族。</p>
+        </article>
+        <article class="faq-item">
+          <h3>nstack 如何阻止 AI 写废话注释或 @ts-ignore？</h3>
+          <p>目标仓库自带 0-Token 标准库扫描器（<code>scripts/check_hygiene.py</code> + <code>hygiene_comments.py</code>），默认 <code>minimal-exceptions</code> 策略拦截叙事/废代码注释并无条件禁止各语言压制报错注释。</p>
+        </article>
+        <article class="faq-item">
+          <h3>nstack 如何防止框架/库知识缓存过时？</h3>
+          <p><code>.agents/knowledge/</code> 永不自动加载进上下文；<code>task-framing</code> 读取 <code>&lt;= 4 KB</code> 缓存条目前会核对依赖版本与 TTL，版本变更或超期时优先通过 Context7 或官方文档按需懒刷新。</p>
+        </article>
+        <article class="faq-item">
+          <h3>本仓库和 GitHub 上其他名为 nstack 的项目有关吗？</h3>
+          <p>无关。<code>WKlili/nstack</code> 是 AI 编程工作流工程栈，与 <code>jserv/nstack</code> 等同名网络协议栈仓库没有任何关联。</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <div>MIT License &copy; 2026 chen.h</div>
+      <div class="footer-links">
+        <a href="https://github.com/WKlili/nstack">GitHub</a>
+        <a href="https://github.com/WKlili/nstack/blob/main/BOOTSTRAP.md">BOOTSTRAP.md</a>
+        <a href="../llms.txt">llms.txt</a>
+        <a href="../">English</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

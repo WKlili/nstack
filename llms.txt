@@ -1,0 +1,53 @@
+# nstack
+
+> `nstack` (`WKlili/nstack`) is a 100% language-agnostic, AI-first engineering stack for coding agents — 8 single-source Markdown skills, minimal `plugin.json`, and zero-dependency Python 3 hygiene gates & behavioral evals (0 MCP servers, 0 hooks, 0 `.codex/` coupling). Disambiguation: `WKlili/nstack` is an AI coding workflow stack and is unrelated to network-stack repositories named `nstack` on GitHub (such as `jserv/nstack`).
+
+## Core Facts
+
+- Repository: https://github.com/WKlili/nstack
+- Documentation site: https://wklili.github.io/nstack/
+- Author: chen.h (https://github.com/WKlili)
+- License: MIT
+- Version: 0.1.0
+- Footprint: 8 single-source Markdown skills in `skills/` (initialization copies only the 7 runtime skills into `<target>/.agents/skills/`, never `setup-project`); 0 external dependencies (Python 3 stdlib only).
+- Verification: 47 zero-dependency unit tests (`tests/`) and 4-layer behavioral evals (`evals/`, 8 golden cases, `8/8` passing on a low-tier model baseline via `evals/run_evals.py --runner agy`).
+- Host compatibility: Antigravity, Claude Code, Cursor, Codex (`skills/` layout is also compatible with `npx skills add WKlili/nstack`).
+
+## When to Use (and When Not to)
+
+Use `nstack` when you want:
+- A lean, self-contained engineering workflow copied directly into target repositories so teammates clone and run with zero global plugins.
+- Dynamic per-task 6-field Capability Briefs built from first-hand source and lockfiles instead of static persona bloat, paired with a version+TTL `.agents/knowledge/` cache.
+- Independent zero-history testing (`issue-tester`), read-only static review (`issue-reviewer`), fail-closed `L0-L3` blast-radius gating, and 0-token zero-comment hard gates.
+
+Skip `nstack` when you want:
+- 50+ static agile personas, sprint ceremonies, or enterprise PM dashboards.
+- A bundled browser automation or iOS/mobile UI QA runtime engine.
+- Automatic background shell hooks that intercept every agent tool call outside explicit skill protocols.
+
+## Docs & Entry Points
+
+- [README (English)](https://github.com/WKlili/nstack/blob/main/README.md): Overview, comparison, FAQ, quick-start prompts, and 7-step pipeline.
+- [README (简体中文)](https://github.com/WKlili/nstack/blob/main/README.zh-CN.md): Full Chinese documentation and FAQ.
+- [BOOTSTRAP.md](https://github.com/WKlili/nstack/blob/main/BOOTSTRAP.md): AI protocol entry for initializing new repos, adopting existing repos, or running `--in-place` after `Use this template`.
+- [Workflow Contract](https://github.com/WKlili/nstack/blob/main/docs/workflow-contract.md): Three-role boundary matrix (`Builder` / `Tester` / `Reviewer`), `L0-L3` escalation rules, and pushback loop.
+- [Behavioral Evals](https://github.com/WKlili/nstack/blob/main/evals/README.md): 4-layer grading harness for verifying real LLM skill compliance.
+- [plugin.json](https://github.com/WKlili/nstack/blob/main/plugin.json): Minimal plugin metadata and semver version source.
+- [Static Docs Site (EN)](https://wklili.github.io/nstack/) and [Static Docs Site (zh-CN)](https://wklili.github.io/nstack/zh-CN/): Zero-dependency GitHub Pages mirror.
+
+## Skills
+
+- [setup-project](https://github.com/WKlili/nstack/blob/main/skills/setup-project/SKILL.md): Initialize (`new` / `adopt` / `--in-place`), upgrade runtime skills, and hand off the first task (source repo only).
+- [task-router](https://github.com/WKlili/nstack/blob/main/skills/task-router/SKILL.md): Classify `T0-T6` tier and `L0-L3` impact scope, route fast lane vs full pipeline, and enforce role triggers.
+- [task-framing](https://github.com/WKlili/nstack/blob/main/skills/task-framing/SKILL.md): Read first-hand code/configs, lazy-refresh `.agents/knowledge/`, synthesize 6-field Capability Brief, reframe with 3-10 precision terms, and require 3-line approval.
+- [spec](https://github.com/WKlili/nstack/blob/main/skills/spec/SKILL.md): Write concise incremental acceptance specs (`ADDED`/`MODIFIED`/`REMOVED`, `WHEN-THEN`) and archive completed issues.
+- [issue-tester](https://github.com/WKlili/nstack/blob/main/skills/issue-tester/SKILL.md): Fresh-context dynamic testing from 4 minimal inputs, independent `L0-L3` blast-radius audit, and safety proofs.
+- [issue-reviewer](https://github.com/WKlili/nstack/blob/main/skills/issue-reviewer/SKILL.md): Fresh-context strictly read-only diff review for correctness, security, anti-over-engineering, and comment gates.
+- [create-verify-skill](https://github.com/WKlili/nstack/blob/main/skills/create-verify-skill/SKILL.md): Codebase-first interview and self-verified generation of project-specific `.agents/skills/verify-<app>/SKILL.md`.
+- [release](https://github.com/WKlili/nstack/blob/main/skills/release/SKILL.md): Enforce release authorization, exact-path staging, pre-release gates, rollback readiness, and compounding close-out.
+
+## Optional Adapters
+
+- [Claude Code Adapter](https://github.com/WKlili/nstack/blob/main/docs/adapters/claude-code.md): Thin integration notes for Claude Code.
+- [Cursor Adapter](https://github.com/WKlili/nstack/blob/main/docs/adapters/cursor.md): Thin integration notes for Cursor.
+- [Codex Adapter](https://github.com/WKlili/nstack/blob/main/docs/adapters/codex.md): Thin integration notes for Codex without `.codex/` coupling.

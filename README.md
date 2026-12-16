@@ -1,4 +1,4 @@
-**English** | [简体中文](README.zh-CN.md) · [For AI Agents → BOOTSTRAP.md](BOOTSTRAP.md)
+**English** | [简体中文](README.zh-CN.md) · [For AI Agents → BOOTSTRAP.md](BOOTSTRAP.md) · [Docs](https://wklili.github.io/nstack/) · [llms.txt](llms.txt)
 
 # nstack
 
@@ -103,6 +103,36 @@ python3 scripts/init_project.py --target . --name "my-app" --in-place --json
 - **Optional thin adapters** (not copied by default): [Claude Code](docs/adapters/claude-code.md), [Cursor](docs/adapters/cursor.md), [Codex](docs/adapters/codex.md).
 - **Upgrading**: compare `project.template_version` in `.agents/project.yaml` against `version` in `plugin.json`, then follow [skills/setup-project/SKILL.md](skills/setup-project/SKILL.md) to refresh the 7 runtime skills and `scripts/{check_hygiene,hygiene_comments}.py` while strictly preserving `AGENTS.md`, `.agents/knowledge/`, `verify-*`, and custom settings.
 
+## When to Use & How It Compares
+
+**Use `nstack` if you want:**
+- A lean, self-contained workflow copied directly into your repo so teammates clone and run with zero plugins or hooks.
+- Dynamic per-task 6-field Capability Briefs built from first-hand source and lockfiles rather than maintaining static persona files.
+- Independent zero-history testing (`issue-tester`), fail-closed `L0-L3` blast-radius gating, and 0-token default zero-comment hygiene gates.
+
+**Skip `nstack` if you want:**
+- 50+ static agile personas, sprint ceremonies, or enterprise PM dashboards.
+- A built-in browser automation or iOS/mobile UI QA runtime engine.
+- Automatic background shell hooks that intercept every agent tool call outside explicit skill protocols.
+
+| Project | Footprint | Role Model | Project Setup | Key Focus |
+| :--- | :--- | :--- | :--- | :--- |
+| **`nstack` (`WKlili/nstack`)** | 8 skills, 0 MCP/hooks | Dynamic in-memory 6-field brief | Self-contained (7 runtime skills copied) | Framing, TTL knowledge cache, zero-history tester, 0-token comment gate, evals |
+| `obra/superpowers` | ~15 skills + hooks | Process skills + subagents | Global plugin | Strict TDD, debugging discipline, cross-host plugin marketplace |
+| `cursor/plugins/pstack` | 50+ skills + 2 agents | Playbooks + principles | Plugin | Deep engineering principles, reframing, blast radius, verification skill gen |
+| `garrytan/gstack` | 70+ top-level dirs | Static role modes (`/qa`, `/review`, etc.) | Tool suite (Bun) | End-to-end toolset including browser/UI QA runtime |
+| `Fission-AI/OpenSpec` / `github/spec-kit` | CLI + spec skills | Spec-driven workflow | CLI `init` into repo | Structured delta specs / phase-gated specification alignment |
+| `bmad-code-org/BMAD-METHOD` | 19+ personas, 50+ workflows | Static agile roles | Framework | Full enterprise agile ceremony (PRD, stories, retros) |
+
+## FAQ
+
+- **How is `nstack` different from `superpowers` or `pstack`?** `nstack` stays at 8 single-source Markdown skills with 0 MCP servers and 0 hooks, copying 7 runtime skills directly into each target repo. It focuses on dynamic 6-field capability framing, version+TTL knowledge caching, zero-history testing/review, and 0-token comment hygiene gates.
+- **Does `nstack` require MCP servers, hooks, or `.codex/`?** No — `nstack` has zero runtime dependencies beyond Python 3 stdlib for its scripts, installs no hooks or MCP servers, and never creates `.codex/`.
+- **Which programming languages does `nstack` support?** All languages. Initialization never ships hardcoded language profiles; after init, the agent inspects real manifests and configs to fill `.agents/project.yaml`, while `hygiene_comments.py` covers Rust, TS/JS, Go, Python, and C/`#`/`--` syntax families.
+- **How does `nstack` stop AI from writing noisy comments or `@ts-ignore`?** Target repos include a 0-token stdlib scanner (`scripts/check_hygiene.py` + `hygiene_comments.py`) whose default `minimal-exceptions` policy blocks narrative/dead-code comments and unconditionally forbids error-suppression directives across languages.
+- **How does `nstack` keep library knowledge from going stale?** `.agents/knowledge/` is never auto-loaded into context; `task-framing` checks dependency version and TTL before reading a cached `<= 4 KB` note, lazy-refreshing from Context7 or official versioned docs on mismatch or expiry.
+- **Is this related to other GitHub repositories named `nstack`?** No. `WKlili/nstack` is an AI coding workflow stack and has no affiliation with unrelated network-stack repositories named `nstack` (such as `jserv/nstack`).
+
 ## Self-Checks & Behavioral Evals
 
 ```bash
@@ -111,7 +141,9 @@ python3 -m unittest discover -s tests -v
 python3 evals/run_evals.py --dry-run
 ```
 
-- `evals/run_evals.py --dry-run` runs in CI at 0 tokens to validate eval fixtures and baseline hygiene; see [evals/README.md](evals/README.md) for manual/pre-release live LLM behavioral runs (intentionally excluded from per-commit CI).
+- **Verified baseline**: `47` zero-dependency unit tests in `tests/` plus `8` golden behavioral eval cases in `evals/cases/` (`8/8` pass on a low-tier model baseline via `evals/run_evals.py --runner agy`).
+- `evals/run_evals.py --dry-run` runs in CI at 0 tokens to validate eval fixtures and baseline hygiene; see [evals/README.md](evals/README.md) for manual/pre-release live LLM runs (intentionally excluded from per-commit CI).
+- `skills/` also follows a standard skill directory layout compatible with `npx skills add WKlili/nstack`.
 
 ## License
 
