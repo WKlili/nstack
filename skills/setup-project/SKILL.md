@@ -48,6 +48,7 @@ If you were dispatched as a scoped subagent or worker for a normal engineering t
 4. **Populate from real repo & verify**:
    - Fill `commands.*` in `.agents/project.yaml` (e.g., `pnpm test`, `cargo test`, `pytest`, `go test ./...`) and project-specific sections in `AGENTS.md` (stack, directory map, dependencies, safety no-touch zones) from detected manifests or user-stated stack.
    - If the user works in Chinese (or another non-English language), you may localize generated `AGENTS.md` and `README.md` into the user's language on request; keep the 7 runtime skills under `.agents/skills/` in English as the single source of truth for painless upgrades.
+   - **Optional Claude Code pointer**: if running in Claude Code, the user states they use Claude Code, or `<target>/.claude/` already exists, and `<target>/CLAUDE.md` is absent, create a one-line `<target>/CLAUDE.md` pointing to `AGENTS.md` without duplicating rules: ``Follow the repository root `AGENTS.md` and `.agents/project.yaml`, and load `.agents/skills/*/SKILL.md` on demand.`` If `<target>/CLAUDE.md` already exists, never overwrite it (only append that pointer if missing and approved). Do not create `CLAUDE.md` otherwise.
    - If the target lacks CI or lint configs, optionally author concise configs following current toolchain best practices (strict types, formatter, linter, complexity guard).
    - `adopt` behavior: `init_project.py` **neither creates nor overwrites** existing `README.md` or `.gitignore` (left byte-for-byte untouched and omitted from `skipped`; only overlapping managed files such as `AGENTS.md`, `.agents/project.yaml`, and `.agents/knowledge/README.md` appear in `skipped`). Merge `skipped` files incrementally; never overwrite blindly.
    - Run `python3 scripts/check_hygiene.py --root "<target>"` and verify 0 violations (note any `unscanned_extensions`).
@@ -65,11 +66,11 @@ If you were dispatched as a scoped subagent or worker for a normal engineering t
    - `scripts/check_hygiene.py` and `scripts/hygiene_comments.py` (diff-merge if the target has local customizations)
    - Add `.agents/knowledge/README.md` only if missing (never overwrite existing files)
    - Update `project.template_version` in `.agents/project.yaml` and incrementally add missing keys (e.g., `hygiene.comment_policy`, `hygiene.max_knowledge_kb`).
-3. **Strictly preserve untouched**: root and module `AGENTS.md`, `.agents/knowledge/`, `.agents/skills/verify-*/`, `.agents/project.yaml` custom values, `docs/issues/`, `docs/adr/`, and business code.
+3. **Strictly preserve untouched**: root and module `AGENTS.md`, `CLAUDE.md` (if present), `.agents/knowledge/`, `.agents/skills/verify-*/`, `.agents/project.yaml` custom values, `docs/issues/`, `docs/adr/`, and business code.
 4. Run `python3 scripts/check_hygiene.py --root "<target>"` and verify 0 violations.
 
 ## Hard Constraints
 
 - Install **only the 7 runtime skills** under `<target>/.agents/skills/`; never copy `setup-project`.
-- Never create `.codex/` or write proprietary tool configs.
+- Never create `.codex/` or write unrequested proprietary tool configs (the only exception is the optional one-line `CLAUDE.md` pointer to `AGENTS.md` in Step 4).
 - Never run `git push` or modify global user config without explicit user authorization.

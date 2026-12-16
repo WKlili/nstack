@@ -1,6 +1,6 @@
 # Claude Code Thin Adapter (Optional)
 
-> Not copied into target projects by default. `nstack` standardizes on open directories `.agents/skills/` (7 runtime skills), `.agents/knowledge/`, and root `AGENTS.md` with zero proprietary configs.
+> Not copied by `init_project.py` by default; `setup-project` automatically creates the one-line `CLAUDE.md` pointer below when Claude Code is detected or requested (never overwriting an existing `CLAUDE.md`). `nstack` standardizes on open directories `.agents/skills/` (7 runtime skills), `.agents/knowledge/`, and root `AGENTS.md`.
 
 ## 1. Reuse Root `AGENTS.md`
 

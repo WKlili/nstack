@@ -17,7 +17,7 @@
 1. **Local `setup-project` registered (recommended daily workflow)**:
    > "Use `setup-project` to initialize `nstack` in this repository, then help me build <your first feature>."
 2. **Any fresh machine — drop the GitHub URL**:
-   > "Read `BOOTSTRAP.md` from `https://github.com/WKlili/nstack`, and initialize this repository following `setup-project`."
+   > "Shallow-clone `https://github.com/WKlili/nstack` into a temporary directory, initialize this repository following its `BOOTSTRAP.md`, then delete the temporary directory."
 3. **After clicking `Use this template` on GitHub**:
    > "Follow the root `BOOTSTRAP.md` to run in-place initialization (`--in-place`), then tell me the next step."
 
@@ -98,7 +98,7 @@ python3 scripts/init_project.py --target . --name "my-app" --in-place --json
 ## Customization, Thin Adapters & Upgrades
 
 - **Project config**: `.agents/project.yaml` controls `model_tiers` (`low` / `medium` / `high`), `tester.mode` (`write-tests` / `read-only`), `hygiene.comment_policy` (`minimal-exceptions` / `strict` / `off`), `hygiene.max_knowledge_kb`, `commands`, and `max_file_lines`; AI reads real manifests/configs after init to fill `commands.*` and optionally generate minimal CI/lint configs.
-- **Optional thin adapters** (not copied by default): [Claude Code](docs/adapters/claude-code.md), [Cursor](docs/adapters/cursor.md), [Codex](docs/adapters/codex.md).
+- **Optional thin adapters** (not copied by `init_project.py` by default; `setup-project` adds a one-line `CLAUDE.md` pointer to `AGENTS.md` when Claude Code is detected or requested): [Claude Code](docs/adapters/claude-code.md), [Cursor](docs/adapters/cursor.md), [Codex](docs/adapters/codex.md).
 - **Upgrading**: compare `project.template_version` in `.agents/project.yaml` against `version` in `plugin.json`, then follow [skills/setup-project/SKILL.md](skills/setup-project/SKILL.md) to refresh the 7 runtime skills and `scripts/{check_hygiene,hygiene_comments}.py` while strictly preserving `AGENTS.md`, `.agents/knowledge/`, `verify-*`, and custom settings.
 
 ## When to Use & How It Compares

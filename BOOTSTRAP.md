@@ -14,7 +14,7 @@ When given this `nstack` repository URL or operating inside a `Use this template
      python3 scripts/init_project.py --target . --name "<name>" --description "<desc>" --comment-policy minimal-exceptions --in-place --json
      ```
 2. **User provides this repository URL to initialize or adopt another directory**:
-   - `TMP_TPL="$(mktemp -d)" && git clone --depth 1 https://github.com/WKlili/nstack.git "$TMP_TPL"`
+   - If you already cloned `nstack` into a temp directory, reuse it as `TMP_TPL`; otherwise run `TMP_TPL="$(mktemp -d)" && git clone --depth 1 https://github.com/WKlili/nstack.git "$TMP_TPL"`.
    - Read `$TMP_TPL/skills/setup-project/SKILL.md` and run `$TMP_TPL/scripts/init_project.py` in `new` or `adopt` mode (`adopt` must preview with `--dry-run --json` first).
    - Remove the temporary clone when finished: `rm -rf "$TMP_TPL"`.
 

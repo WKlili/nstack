@@ -17,7 +17,7 @@
 1. **本机已登记 `setup-project`（日常推荐）**：
    > “用 `setup-project` 给当前项目接入 `nstack`，然后帮我实现 <你的首个需求>。”
 2. **任意新电脑，直接丢 GitHub URL**：
-   > “先读 `https://github.com/WKlili/nstack` 的 `BOOTSTRAP.md`，按 `setup-project` 初始化当前项目。”
+   > “把 `https://github.com/WKlili/nstack` 浅克隆到临时目录，按里面的 `BOOTSTRAP.md` 初始化当前项目，完成后删掉临时目录。”
 3. **GitHub 点击 `Use this template` 建仓后**：
    > “按根目录 `BOOTSTRAP.md` 执行原地初始化（`--in-place`），再告诉我下一步。”
 
@@ -98,7 +98,7 @@ python3 scripts/init_project.py --target . --name "my-app" --in-place --json
 ## 自定义、工具适配与版本升级
 
 - **项目配置**：目标项目 `.agents/project.yaml` 控制 `model_tiers`（`low` / `medium` / `high`）、`tester.mode`（`write-tests` / `read-only`）、`hygiene.comment_policy`（`minimal-exceptions` / `strict` / `off`）、`hygiene.max_knowledge_kb`、`commands` 与 `max_file_lines`；初始化后由 AI 按实际仓库清单与配置填入 `commands.*` 并按需生成精简 CI / lint 配置。
-- **可选薄适配**（默认不拷入目标项目）：[Claude Code](docs/adapters/claude-code.md)、[Cursor](docs/adapters/cursor.md)、[Codex](docs/adapters/codex.md)。
+- **可选薄适配**（`init_project.py` 默认不拷入；检测到或用户说明使用 Claude Code 时，`setup-project` 会自动补一行指向 `AGENTS.md` 的 `CLAUDE.md`）：[Claude Code](docs/adapters/claude-code.md)、[Cursor](docs/adapters/cursor.md)、[Codex](docs/adapters/codex.md)。
 - **版本升级**：对比目标 `.agents/project.yaml` 的 `template_version` 与本仓 `plugin.json` 的 `version`，按 [skills/setup-project/SKILL.md](skills/setup-project/SKILL.md) 更新 7 个运行时 Skill 与 `scripts/{check_hygiene,hygiene_comments}.py`，完整保留项目 `AGENTS.md`、`.agents/knowledge/`、`verify-*` 与自定义配置。
 
 ## 适用场景与同类对比
