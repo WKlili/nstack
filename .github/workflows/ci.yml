@@ -1,12 +1,17 @@
-name: Validate Template
+name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, master]
   pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
-  validate:
+  validate-template:
+    if: github.repository == 'WKlili/nstack' || github.event.repository.fork || github.event.repository.is_template
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -19,3 +24,51 @@ jobs:
         run: python3 -m unittest discover -s tests -v
       - name: Dry-run behavioral evals (0-token)
         run: python3 evals/run_evals.py --dry-run
+
+  project-ci:
+    if: github.repository != 'WKlili/nstack' && !github.event.repository.fork && !github.event.repository.is_template
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Initialize from nstack template (one-time)
+        if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+        env:
+          REPO_NAME: ${{ github.event.repository.name }}
+          REPO_DESCRIPTION: ${{ github.event.repository.description }}
+          REF_NAME: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          if [ ! -f .nstack-root ]; then
+            echo "Already initialized; skipping template cleanup."
+            exit 0
+          fi
+          python3 -B scripts/init_project.py \
+            --target . \
+            --name "$REPO_NAME" \
+            --description "$REPO_DESCRIPTION" \
+            --comment-policy minimal-exceptions \
+            --in-place \
+            --keep-workflows \
+            --json
+          python3 -B scripts/check_hygiene.py
+          if git status --porcelain -- .github/workflows | grep -q .; then
+            echo "Refusing to push workflow modifications with GITHUB_TOKEN." >&2
+            exit 1
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: initialize repository from nstack template"
+            git push origin "HEAD:${REF_NAME}"
+          fi
+      - name: Run repository hygiene check
+        run: |
+          if [ -f scripts/check_hygiene.py ]; then
+            python3 -B scripts/check_hygiene.py
+          fi

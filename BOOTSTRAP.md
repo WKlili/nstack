@@ -7,6 +7,7 @@ When given this `nstack` repository URL or operating inside a `Use this template
 ## Mode Dispatch
 
 1. **Current directory contains `.nstack-root` (`Use this template` clone)**:
+   - On GitHub `Use this template`, `.github/workflows/ci.yml` automatically runs `--in-place --keep-workflows` on the initial push and commits the clean core skeleton (removing template-source files while keeping `ci.yml` for hygiene checks). Only run the manual steps below if `.nstack-root` is still present (e.g., Actions disabled or cloned before completion).
    - Scan the target read-only first; ask only the 1–3 items unreadable from code.
    - Preview first, then write:
      ```bash

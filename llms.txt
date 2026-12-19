@@ -11,7 +11,7 @@
 - License: MIT
 - Version: 0.1.0
 - Footprint: 8 single-source Markdown skills in `skills/` (initialization copies only the 7 runtime skills into `<target>/.agents/skills/`, never `setup-project`); 0 external dependencies (Python 3 stdlib only).
-- Verification: 47 zero-dependency unit tests (`tests/`) and 4-layer behavioral evals (`evals/`, 8 golden cases, `8/8` passing on a low-tier model baseline via `evals/run_evals.py --runner agy`).
+- Verification: 48 zero-dependency unit tests (`tests/`) and 4-layer behavioral evals (`evals/`, 8 golden cases, `8/8` passing on a low-tier model baseline via `evals/run_evals.py --runner agy`).
 - Host compatibility: Antigravity, Claude Code, Cursor, Codex (`skills/` layout is also compatible with `npx skills add WKlili/nstack`).
 
 ## When to Use (and When Not to)

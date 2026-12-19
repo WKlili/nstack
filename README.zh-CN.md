@@ -18,8 +18,9 @@
    > “用 `setup-project` 给当前项目接入 `nstack`，然后帮我实现 <你的首个需求>。”
 2. **任意新电脑，直接丢 GitHub URL**：
    > “把 `https://github.com/WKlili/nstack` 浅克隆到临时目录，按里面的 `BOOTSTRAP.md` 初始化当前项目，完成后删掉临时目录。”
-3. **GitHub 点击 `Use this template` 建仓后**：
-   > “按根目录 `BOOTSTRAP.md` 执行原地初始化（`--in-place`），再告诉我下一步。”
+3. **GitHub 点击 `Use this template` 建仓后**（GitHub Actions 会在首次推送时自动执行 `--in-place --keep-workflows`，删掉源仓多余文件并只保留干净的核心骨架与卫生检查 CI；等待约十几秒 Actions 跑完后克隆/拉取）：
+   > “读取 `AGENTS.md` 和 `.agents/project.yaml`，按当前仓库补全命令与项目上下文，然后帮我实现 <你的首个需求>。”
+   *（若新仓禁用了 GitHub Actions 且根目录仍存在 `.nstack-root`，则发：“按根目录 `BOOTSTRAP.md` 执行原地初始化（`--in-place`），再告诉我下一步。”）*
 
 ## 7 步主流水线
 
@@ -139,7 +140,7 @@ python3 -m unittest discover -s tests -v
 python3 evals/run_evals.py --dry-run
 ```
 
-- **可核实基线**：`tests/` 包含 `47` 个零依赖单元测试，`evals/cases/` 包含 `8` 条黄金行为用例（首次低档模型 live 基线经 `evals/run_evals.py --runner agy` 实测 `8/8` 通过）。
+- **可核实基线**：`tests/` 包含 `48` 个零依赖单元测试，`evals/cases/` 包含 `8` 条黄金行为用例（首次低档模型 live 基线经 `evals/run_evals.py --runner agy` 实测 `8/8` 通过）。
 - `evals/run_evals.py --dry-run` 已接入 CI（0 Token 校验用例与基线卫生）；真实 LLM 行为测试请见 [evals/README.md](evals/README.md)，按需在修改 Skill 后或发版前手动运行（不放入每次提交的 CI）。
 - `skills/` 目录结构亦兼容 `npx skills add WKlili/nstack`。
 

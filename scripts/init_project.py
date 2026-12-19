@@ -174,7 +174,10 @@ def run_init(args: argparse.Namespace, template_root: Path) -> dict[str, Any]:
             f"Unsupported comment_policy '{comment_policy}'. "
             f"Choose from: {', '.join(SUPPORTED_COMMENT_POLICIES)}"
         )
-    in_place, dry_run, force = bool(args.in_place), bool(args.dry_run), bool(args.force)
+    in_place = bool(args.in_place)
+    keep_workflows = bool(args.keep_workflows)
+    dry_run = bool(args.dry_run)
+    force = bool(args.force)
 
     if in_place:
         if not (target / ".nstack-root").is_file():
@@ -197,7 +200,7 @@ def run_init(args: argparse.Namespace, template_root: Path) -> dict[str, Any]:
         tester_mode=tester_mode,
         comment_policy=comment_policy,
         include_readme=(effective_mode in ("new", "in-place")),
-        include_gitignore=(effective_mode == "new"),
+        include_gitignore=(effective_mode in ("new", "in-place")),
     )
 
     created: list[str] = []
@@ -213,17 +216,18 @@ def run_init(args: argparse.Namespace, template_root: Path) -> dict[str, Any]:
                 if not dry_run:
                     _remove_path(p)
                     _prune_empty_parents(p.parent, target)
-        tpl_ci = target / ".github" / "workflows" / "ci.yml"
-        if tpl_ci.is_file():
-            try:
-                ci_text = tpl_ci.read_text(encoding="utf-8")
-            except OSError:
-                ci_text = ""
-            if "validate_template.py" in ci_text:
-                removed.append(".github/workflows/ci.yml")
-                if not dry_run:
-                    tpl_ci.unlink()
-                    _prune_empty_parents(tpl_ci.parent, target)
+        if not keep_workflows:
+            tpl_ci = target / ".github" / "workflows" / "ci.yml"
+            if tpl_ci.is_file():
+                try:
+                    ci_text = tpl_ci.read_text(encoding="utf-8")
+                except OSError:
+                    ci_text = ""
+                if "validate_template.py" in ci_text:
+                    removed.append(".github/workflows/ci.yml")
+                    if not dry_run:
+                        tpl_ci.unlink()
+                        _prune_empty_parents(tpl_ci.parent, target)
 
     if not dry_run:
         target.mkdir(parents=True, exist_ok=True)
@@ -231,7 +235,7 @@ def run_init(args: argparse.Namespace, template_root: Path) -> dict[str, Any]:
     for rel, (content, file_mode) in sorted(payload.items()):
         dest = target / rel
         existed = dest.exists()
-        allow_overwrite = force or (in_place and rel == "README.md")
+        allow_overwrite = force or (in_place and rel in ("README.md", ".gitignore"))
         if existed and not allow_overwrite:
             skipped.append(rel)
             continue
@@ -284,6 +288,11 @@ def build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument("--mode", choices=("new", "adopt"), default="new", help="Mode: new or adopt.")
     parser.add_argument("--in-place", action="store_true", help="Initialize in place inside a template clone.")
+    parser.add_argument(
+        "--keep-workflows",
+        action="store_true",
+        help="With --in-place, keep .github/workflows untouched (for GitHub Actions GITHUB_TOKEN).",
+    )
     parser.add_argument("--tester-mode", choices=("write-tests", "read-only"), default="write-tests")
     parser.add_argument(
         "--comment-policy", choices=SUPPORTED_COMMENT_POLICIES, default="minimal-exceptions"

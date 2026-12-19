@@ -18,8 +18,9 @@
    > "Use `setup-project` to initialize `nstack` in this repository, then help me build <your first feature>."
 2. **Any fresh machine — drop the GitHub URL**:
    > "Shallow-clone `https://github.com/WKlili/nstack` into a temporary directory, initialize this repository following its `BOOTSTRAP.md`, then delete the temporary directory."
-3. **After clicking `Use this template` on GitHub**:
-   > "Follow the root `BOOTSTRAP.md` to run in-place initialization (`--in-place`), then tell me the next step."
+3. **After clicking `Use this template` on GitHub** (GitHub Actions automatically runs `--in-place --keep-workflows` on the initial push to strip template-source files and leave only the clean core skeleton + hygiene CI; once Actions finishes, clone/pull):
+   > "Read `AGENTS.md` and `.agents/project.yaml`, fill in my real build/test commands and project context, then help me build <your first feature>."
+   *(If Actions is disabled on the new repo and `.nstack-root` is still present, run: "Follow the root `BOOTSTRAP.md` to run in-place initialization (`--in-place`), then tell me the next step.")*
 
 ## 7-Step Main Pipeline
 
@@ -139,7 +140,7 @@ python3 -m unittest discover -s tests -v
 python3 evals/run_evals.py --dry-run
 ```
 
-- **Verified baseline**: `47` zero-dependency unit tests in `tests/` plus `8` golden behavioral eval cases in `evals/cases/` (`8/8` pass on a low-tier model baseline via `evals/run_evals.py --runner agy`).
+- **Verified baseline**: `48` zero-dependency unit tests in `tests/` plus `8` golden behavioral eval cases in `evals/cases/` (`8/8` pass on a low-tier model baseline via `evals/run_evals.py --runner agy`).
 - `evals/run_evals.py --dry-run` runs in CI at 0 tokens to validate eval fixtures and baseline hygiene; see [evals/README.md](evals/README.md) for manual/pre-release live LLM runs (intentionally excluded from per-commit CI).
 - `skills/` also follows a standard skill directory layout compatible with `npx skills add WKlili/nstack`.
 

@@ -368,10 +368,83 @@ class TestInitProject(unittest.TestCase):
                 self.assertFalse((copy_dir / gone).exists(), f"{gone} should be removed")
             self.assertFalse((copy_dir / "evals").exists())
 
+            self.assertIn(".gitignore", payload["overwritten"])
+            self.assertNotIn("evals/.runs/", (copy_dir / ".gitignore").read_text(encoding="utf-8"))
             self.assertTrue((copy_dir / ".git" / "HEAD").is_file())
             self.assertTrue((copy_dir / "LICENSE").is_file())
             self.assertIn("# my-new-service", (copy_dir / "README.md").read_text(encoding="utf-8"))
             self._assert_common_skeleton(copy_dir, hygiene_cwd=Path("/tmp"))
+
+    def test_in_place_keep_workflows_preserves_ci_and_blocks_rerun(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            copy_dir = Path(tmp) / "my-template-app"
+            shutil.copytree(
+                REPO_ROOT,
+                copy_dir,
+                ignore=shutil.ignore_patterns(".git", "__pycache__", "*.pyc"),
+            )
+            (copy_dir / ".git").mkdir()
+            (copy_dir / ".git" / "HEAD").write_text("ref: refs/heads/main\n", encoding="utf-8")
+            ci_path = copy_dir / ".github" / "workflows" / "ci.yml"
+            orig_ci = ci_path.read_bytes()
+
+            res = subprocess.run(
+                [
+                    sys.executable,
+                    str(copy_dir / "scripts" / "init_project.py"),
+                    "--target",
+                    str(copy_dir),
+                    "--name",
+                    "my-template-app",
+                    "--description",
+                    "",
+                    "--comment-policy",
+                    "minimal-exceptions",
+                    "--in-place",
+                    "--keep-workflows",
+                    "--json",
+                ],
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(res.returncode, 0, res.stderr)
+            payload = json.loads(res.stdout)
+            self.assertTrue(payload["ok"])
+            self.assertNotIn(".github/workflows/ci.yml", payload["removed"])
+            self.assertTrue(ci_path.is_file())
+            self.assertEqual(ci_path.read_bytes(), orig_ci)
+            self.assertNotIn("evals/.runs/", (copy_dir / ".gitignore").read_text(encoding="utf-8"))
+
+            for gone in (
+                ".nstack-root",
+                "BOOTSTRAP.md",
+                "README.zh-CN.md",
+                "llms.txt",
+                "plugin.json",
+                "docs/adapters",
+                "docs/workflow-contract.md",
+                "docs/workflow-contract.zh-CN.md",
+                "template",
+                "scripts/init_project.py",
+                "scripts/validate_template.py",
+                "skills",
+                "tests",
+                "evals",
+            ):
+                self.assertFalse((copy_dir / gone).exists(), f"{gone} should be removed")
+
+            self.assertIn("# my-template-app", (copy_dir / "README.md").read_text(encoding="utf-8"))
+            yaml_text = (copy_dir / ".agents" / "project.yaml").read_text(encoding="utf-8")
+            self.assertIn('name: "my-template-app"', yaml_text)
+            self.assertIn('description: "Short project description (update after init)"', yaml_text)
+            self._assert_common_skeleton(copy_dir, hygiene_cwd=Path("/tmp"))
+
+            rerun = run_init("--target", str(copy_dir), "--in-place", "--keep-workflows", "--json")
+            self.assertNotEqual(rerun.returncode, 0)
+            rerun_payload = json.loads(rerun.stdout)
+            self.assertFalse(rerun_payload["ok"])
+            self.assertIn(".nstack-root", rerun_payload["error"])
 
 
 if __name__ == "__main__":
