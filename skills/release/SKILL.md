@@ -20,11 +20,15 @@ description: Enforces read-only vs authorized boundaries, exact-path git staging
 
 ## 3. Pre-Release Gate Checklist
 
+Identify the exact base, candidate commit and resulting tree. Reassess the combined diff against the [impact levels and evidence rules](../task-router/SKILL.md#3-code-impact-scope-l0-l3-fail-closed). Keep the impact level when only the release stage changes. Honor all project gates and required human approvals.
+
+Audit the evidence matrix before scheduling work. Reuse qualifying command results, require current candidate verdicts and assign only outstanding checks. Explain the gap and budget before any expensive run or repeat. If the base, head, resulting tree or execution conditions change, reassess before proceeding. Keep release blocked on missing, failed or disputed requirements.
+
 | Gate | Pass Requirement |
 | :--- | :--- |
-| **Independent Tester** | Non-`L0` changes have fresh-context `issue-tester` `PASS` verdict and evidence matrix |
-| **Independent Reviewer** | `T3-T6`, `L3`, and high-risk changes have fresh-context `issue-reviewer` `PASS` with zero unresolved `BLOCK` |
-| **Deterministic checks** | Scoped `hygiene`, `lint`, `typecheck`, `test`, and `build` commands in `.agents/project.yaml` all pass |
+| **Independent Tester** | Non-`L0` changes have fresh-context `issue-tester` `PASS` and an evidence matrix for this candidate |
+| **Independent Reviewer** | `T3-T6`, `L3`, and high-risk changes have fresh-context `issue-reviewer` `PASS` for this candidate with zero unresolved `BLOCK` |
+| **Deterministic checks** | Required project commands in `.agents/project.yaml` pass for the assessed scope. Require static checks for `L0`, affected paths for `L1`, caller integration and relevant E2E for `L2`, and full `commands.check` plus key E2E for `L3`. |
 | **Migration & backup** | DB/persistence changes verified for compatibility with read-only pre-release backup completed |
 | **Rollback readiness** | Previous stable version (commit / tag / image / binary) and exact rollback commands recorded |
 

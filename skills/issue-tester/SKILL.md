@@ -12,9 +12,9 @@ description: Runs fresh-context independent dynamic testing, independently audit
 - Must start as a **fresh-context instance**; never inherit Builder's chat history, reasoning trace, or "already self-tested" assurance.
 - **Read strictly these 4 inputs** (no unrelated full-repo scans):
   1. **Requirements & acceptance**: user request, approved 3-line acceptance criteria & terminology table from `task-framing`, Issue/spec `WHEN`/`THEN` and counter-examples.
-  2. **Changed files & diff**: exact file list, `git diff --stat`, `git diff`, and untracked new files; read direct/indirect callers, configs, and shared contracts only as needed to audit blast radius.
+  2. **Changed files & diff**: base, candidate commit and tree, exact file list, `git diff --stat`, `git diff`, and untracked new files; read direct/indirect callers, configs, and shared contracts only as needed to audit blast radius.
   3. **Builder handoff summary**: 5–10 factual lines (behavioral change, boundaries, interfaces/CLI/config, Builder's estimated impact scope).
-  4. **Test environment & commands**: `.agents/project.yaml` commands and `tester.mode`, project `.agents/skills/verify-*/` (if any), and safety no-touch zones.
+  4. **Test environment & commands**: `.agents/project.yaml` commands and `tester.mode`, project `.agents/skills/verify-*/` (if any), safety no-touch zones, and references to execution records.
 
 ## 2. Independent Impact Scope Audit (`L0-L3`, Fail-Closed)
 
@@ -34,10 +34,13 @@ Select verification methods from the task and code context instead of following 
 
 ## 4. Safety Fact Proofs & Execution Gates
 
+- Inspect the original candidate before generating files or adding probes. Independently map the diff and callers to the [impact levels and evidence rules](../task-router/SKILL.md#3-code-impact-scope-l0-l3-fail-closed). A release deadline never lowers the required level.
+- For each non-`L0` candidate, independently run focused checks that challenge the critical behavior, including a failure or boundary case. After a fix, prioritize the original reproduction and adjacent regressions. Report a blocker early if it invalidates the candidate.
+- Audit existing command records against the plan. Coordinate with the assigned owner before expensive runs, record the reason and budget, and cover only missing or invalidated checks. Require full evidence for `L3` on the stable candidate. Reassess after changes and issue a fresh verdict.
 - **Compile-only or "tiny change" is not evidence**: state the **1–2 critical facts** the change relies on for safety first, then prove them by executing real code/tests/artifacts.
 - **Retry-pass is not a clean pass**: record any flaky or intermittent failure honestly as a risk or `FAIL`.
 - **Real behavior first**: if `.agents/skills/verify-*/SKILL.md` exists, prefer its `Launch → Doctor → Drive → Evidence → Cleanup` workflow and retain readable artifacts.
-- **Mandatory hygiene gate**: run `python3 scripts/check_hygiene.py` and record its result.
+- **Mandatory hygiene gate**: record a valid result for `python3 scripts/check_hygiene.py`. Run it if matching evidence is missing.
 
 ## 5. Dual Permission Modes (`.agents/project.yaml` `tester.mode`)
 
@@ -68,6 +71,8 @@ Select verification methods from the task and code context instead of following 
 - **Active test capabilities**: <composed testing dimensions and critical safety facts>
 
 ### 3. Acceptance Matrix
+
+Identify the candidate commit and tree. Label each result as executed independently or reused, with a reference to the matching execution record. Report first failures and retries separately.
 
 | Criterion / Safety Fact | Scenario Type | Command / Test | Result | Evidence Summary |
 | :--- | :--- | :--- | :--- | :--- |
