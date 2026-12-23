@@ -50,7 +50,7 @@ Choose the smallest scope that covers the actual change, affected callers and pr
 - Builder starts with focused checks. Reproduce defects before fixing them, then rerun the reproduction and exercise affected callers. Reserve full verification for the stable candidate unless diagnosing the failure requires it earlier.
 - Reuse a successful command result only with a traceable record of the tested commit, identical clean source tree, covered scope, exact command and arguments, matching configuration, dependencies, fixtures and environment, and accessible results. Respect project freshness and rerun requirements. Failed, incomplete, flaky or unverifiable runs cannot satisfy this rule.
 - On a new commit or base, reassess the resulting diff and tree. Invalidate mismatched evidence, including commit-sensitive checks on changed revisions, and fill gaps at the required level. Each required independent role must issue its own verdict for the current candidate, even when command evidence transfers.
-- Report progress and remaining risks every 30 minutes during active work. After 60 minutes without convergence or three consecutive blocked repair rounds, stop automatic retries and escalate the evidence, blockers and options to the decision maker. Keep unmet gates open.
+- Report progress and remaining risks every 30 minutes during active work. After three consecutive blocked repair rounds, stop automatic retries and escalate the evidence, blockers and options to the decision maker. Keep unmet gates open.
 
 ## 4. Three-Role Trigger Matrix
 
