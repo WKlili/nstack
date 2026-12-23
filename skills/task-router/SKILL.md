@@ -33,31 +33,39 @@ Read `model_tiers` (`low` / `medium` / `high`; `"auto"` inherits host session de
 
 ## 3. Code Impact Scope (`L0-L3`, Fail-Closed)
 
-Rule: **when unsure about blast radius, escalate one level.**
+Choose the smallest scope that covers the actual change, affected callers and project requirements. Apply the highest matching level. Preparing a merge or release alone does not raise the level. Preserve stricter project gates and any explicitly requested full run.
 
 | Level | Criteria | Required Verification |
 | :--- | :--- | :--- |
 | **L0** | Allowlist: pure docs, formatting, or non-code metadata (zero code/config logic change) | Static checks only: `check_hygiene.py` / format / links (skip `issue-tester`) |
 | **L1** | Contained in one module; no external contract, shared state, or shared config change | Local unit tests + affected lint/typecheck + changed-path test |
 | **L2** | Touches shared functions, styles, config/env vars, interfaces, or cross-module state | Direct/indirect callers + integration tests + relevant E2E paths |
-| **L3** | Forced escalation if **any** holds: unclear blast radius; large or multi-subsystem diff; touches DB schema, auth, build/dependencies, shared types, or core state machines; pre-release/merge | Full verification (`commands.check` + key E2E + mandatory `issue-reviewer`) |
+| **L3** | Unclear blast radius, large or multi-subsystem change, or changes to DB schema, auth, security, billing, build/dependencies, shared types or core state machines | Full verification (`commands.check` + key E2E + mandatory `issue-reviewer`) |
 
 **Iron rule**: `Builder` may never unilaterally declare `L0` to skip tests; `issue-tester` audits scope independently and may escalate `L1`/`L2` directly to `L3`.
+
+### Verification plan and evidence
+
+- The coordinator records the scope, affected paths, required checks and one owner per expensive run. Before an expensive check or rerun, state the remaining risk, why existing evidence falls short, and the time and resource budget. Share work in progress across roles to avoid duplicate runs.
+- Builder starts with focused checks. Reproduce defects before fixing them, then rerun the reproduction and exercise affected callers. Reserve full verification for the stable candidate unless diagnosing the failure requires it earlier.
+- Reuse a successful command result only with a traceable record of the tested commit, identical clean source tree, covered scope, exact command and arguments, matching configuration, dependencies, fixtures and environment, and accessible results. Respect project freshness and rerun requirements. Failed, incomplete, flaky or unverifiable runs cannot satisfy this rule.
+- On a new commit or base, reassess the resulting diff and tree. Invalidate mismatched evidence, including commit-sensitive checks on changed revisions, and fill gaps at the required level. Each required independent role must issue its own verdict for the current candidate, even when command evidence transfers.
+- Report progress and remaining risks every 30 minutes during active work. After 60 minutes without convergence or three consecutive blocked repair rounds, stop automatic retries and escalate the evidence, blockers and options to the decision maker. Keep unmet gates open.
 
 ## 4. Three-Role Trigger Matrix
 
 | Condition | Builder | `issue-tester` (Fresh-context dynamic) | `issue-reviewer` (Fresh-context read-only) | `release` |
 | :--- | :---: | :---: | :---: | :---: |
-| **T0** / **L0** | Optional | Skip (static only) | Skip | As needed |
+| **L0** | Optional | Skip (static only) | Skip unless risky or `T3-T6` | As needed |
 | **T1** | No code edits | Prefer read-only research subagent | Skip | Skip |
-| **T2** (`L1`/`L2`) | Implement | **Required** | Optional unless risky | Required |
-| **T3-T6** or **L3** | Implement | **Required** | **Required** | Required |
+| **T0** or **T2** (`L1`/`L2`) | Implement | **Required** | Optional unless risky | Required |
+| **T3-T6** (`L1`/`L2`) or **L3** | Implement | **Required** | **Required** | Required |
 
 ## 5. Context Hygiene
 
 - Never stack research, spec, implementation, testing, and review in one unbounded thread.
 - After research → compress into short factual conclusions and decisions; discard verbose exploration.
-- After implementation → write a 5–10 line factual `Builder Handoff Summary`, then **clear context and launch fresh-context instances** for `issue-tester` and `issue-reviewer`.
+- After implementation → write a 5–10 line factual `Builder Handoff Summary`, then **clear context and launch fresh-context instances** for the roles required by the matrix.
 
 ## 6. Reuse, Anti-Over-Engineering & Lesson Crystallization
 
